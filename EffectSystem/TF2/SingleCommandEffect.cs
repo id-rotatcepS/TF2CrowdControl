@@ -128,6 +128,10 @@
             Availability = new AliveClass("engineer");
         }
 
+        private TF2Availability Listable = new ClassInMap("engineer");
+
+        public override bool IsListableGameMode => Listable.IsAvailable(TF2Effects.Instance.TF2Proxy);
+
         // verification: if you died, that's not really relevant to whether the effect worked.
         // if you changed class there was no value to the effect
         private TF2Availability Worked = new ClassInMap("engineer");
@@ -147,6 +151,10 @@
         {
             Availability = new AliveClass("spy");
         }
+
+        private TF2Availability Listable = new ClassInMap("spy");
+
+        public override bool IsListableGameMode => Listable.IsAvailable(TF2Effects.Instance.TF2Proxy);
 
         // verification: if you died, that's not really relevant to whether the effect worked.
         // if you changed class there was no value to the effect
@@ -171,6 +179,10 @@
             // 40 seconds for stock uber
             Availability = new AliveClassForMinimumTime("medic", 32);
         }
+
+        private TF2Availability Listable = new ClassInMap("medic");
+
+        public override bool IsListableGameMode => Listable.IsAvailable(TF2Effects.Instance.TF2Proxy);
 
         // verification: if you died, the command either didn't work (uber) or had no real value (other ubers)
         // if you changed class there was no value to the effect

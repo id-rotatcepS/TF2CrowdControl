@@ -142,6 +142,10 @@ namespace EffectSystem.TF2
         {
             Availability = new AliveClass("medic");
         }
+
+        private TF2Availability Listable = new ClassInMap("medic");
+
+        public override bool IsListableGameMode => Listable.IsAvailable(TF2Effects.Instance.TF2Proxy);
     }
 
 
