@@ -502,6 +502,8 @@
             && TF2Effects.Instance.TF2Proxy?.User?.KickUserID != null
             && TF2Effects.Instance.TF2Proxy?.TimeInMap > VoteLateJoinCooldown;
 
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("sv_vote_issue_kick_allowed");
+
         /// <summary>
         /// 5 minutes.
         /// TODO, check the server variable for actual value for this server instead of hardcoding the default.

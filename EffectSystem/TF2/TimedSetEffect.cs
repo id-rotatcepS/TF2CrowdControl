@@ -796,6 +796,8 @@ namespace EffectSystem.TF2
         public override bool IsSelectableGameState => base.IsSelectableGameState
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
     }
 
     public class BrrrCrosshairEffect : CrosshairShapeTimedSetEffect
@@ -815,6 +817,8 @@ namespace EffectSystem.TF2
         public override bool IsSelectableGameState => base.IsSelectableGameState
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
     }
 
     // Could do this as a TimedToggleEffect,
@@ -835,6 +839,8 @@ namespace EffectSystem.TF2
             Mutex.Add(TF2Effects.MUTEX_CROSSHAIR_SIZE); // can't size the missing crosshair
             Availability = new AliveInMap();
         }
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
     }
 
     public abstract class MouseSensitivityEffect : TimedEffect
@@ -1066,8 +1072,10 @@ namespace EffectSystem.TF2
         }
         // doesn't disable just because starting state matches current state.
         public override bool IsSelectableGameState => IsAvailable
-            // crosshair enabled.
+            // combat text enabled.
             && "1" == TF2Effects.Instance.GetValue("hud_combattext");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("hud_combattext");
 
         override protected void ApplyColor()
         {
@@ -1103,6 +1111,8 @@ namespace EffectSystem.TF2
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
 
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
+
         override protected void ApplyColor()
         {
             _ = TF2Effects.Instance.RunCommand(
@@ -1131,6 +1141,8 @@ namespace EffectSystem.TF2
         public override bool IsSelectableGameState => IsAvailable
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
 
         private string hexColor = string.Empty;
         protected override void StartEffect(EffectDispatchRequest request)
@@ -1293,6 +1305,8 @@ namespace EffectSystem.TF2
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
 
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
+
         public override void StartEffect()
         {
             base.StartEffect();
@@ -1342,7 +1356,8 @@ namespace EffectSystem.TF2
         /// <summary>
         /// Effect is a waste if the log isn't working.
         /// </summary>
-        public override bool IsListableGameMode => TF2LogForEffects.IsLogReadingActive;
+        public override bool IsListableGameMode => TF2LogForEffects.IsLogReadingActive
+            && "1" == TF2Effects.Instance.GetValue("crosshair");
 
         // doesn't disable just because starting state matches current state.
         public override bool IsSelectableGameState => IsAvailable
@@ -1514,6 +1529,8 @@ namespace EffectSystem.TF2
         public override bool IsSelectableGameState => IsAvailable
             // crosshair enabled.
             && "1" == TF2Effects.Instance.GetValue("crosshair");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("crosshair");
 
         /// <summary>
         /// This effect is an animation, but not a fast animation.
