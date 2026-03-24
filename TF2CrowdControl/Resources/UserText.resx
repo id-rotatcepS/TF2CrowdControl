@@ -245,15 +245,15 @@
   </data>
   <data name="EffectHypeTrainLevel_Format" xml:space="preserve">
     <value>Level {0} Hype Train!</value>
-    <comment>0: hype level</comment>
+    <comment>0: hype level; 1: total "points" so far</comment>
   </data>
   <data name="EffectHypeTrainProgress_Format" xml:space="preserve">
-    <value>{0} bits makes {1} towards {2}.</value>
-    <comment>0: hype.Total; 1: hype.Progress; 2: hype.Goal</comment>
+    <value>{0:P} towards the next level.</value>
+    <comment>0: progress/goal ratio (use P format); 1: hype.Progress "points" towards next level; 2: hype.Goal "points" to next level</comment>
   </data>
   <data name="EffectHypeTrainContributor_Format" xml:space="preserve">
-    <value>{0} ({1} {2})</value>
-    <comment>for each contributor - 0:username; 1:total; 2:type</comment>
+    <value>{0} ({1})</value>
+    <comment>for each contributor - 0:username; 1:type (bits, subscription, or other), 2: total "points" contributed</comment>
   </data>
   <data name="Log_EffectHypeTrain_Format" xml:space="preserve">
     <value>Hype Train Event: {0} {1} {2}</value>
@@ -268,7 +268,7 @@
   </data>
   <data name="EffectHypeTrain_Format" xml:space="preserve">
     <value>{0} Special thanks to {2}</value>
-    <comment>message used in party chat. 0: formatted Hype Level; 1: formatted Progress (WARNING not sure if this is formatted safely for chat.  Also might be too long for party-chat. it gets logged anyway) 2: Formatted contributor list comma separated</comment>
+    <comment>message used in party chat. 0: formatted Hype Level; 1: formatted Progress 2: Formatted contributor list comma separated</comment>
   </data>
   <data name="Log_InstallConfig" xml:space="preserve">
     <value>Configured {0}</value>

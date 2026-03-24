@@ -190,11 +190,12 @@ namespace CrowdControl
         private static CCEffectDispatchRequest CreateCCHypeTrainEffectDispatchRequest(EffectRequest request, HypeTrainSourceDetails hype)
         {
             //hype.Type == req.EffectID;
-            string train = string.Format(UserText.EffectHypeTrainLevel_Format, hype.Level);
-            string progress = string.Format(UserText.EffectHypeTrainProgress_Format, hype.Total, hype.Progress, hype.Goal);
+            string train = string.Format(UserText.EffectHypeTrainLevel_Format, hype.Level, hype.Total);
+            double percentage = (double)hype.Progress / (double)hype.Total;
+            string progress = string.Format(UserText.EffectHypeTrainProgress_Format, percentage, hype.Progress, hype.Goal);
             IEnumerable<string> contributions =
                 hype.TopContributions.Select(
-                    contrib => string.Format(UserText.EffectHypeTrainContributor_Format, contrib.UserName, contrib.Total, contrib.Type));
+                    contrib => string.Format(UserText.EffectHypeTrainContributor_Format, contrib.UserName, contrib.Type, contrib.Total));
             //$"{hype.LastContribution.Total} {hype.LastContribution.Type} from {hype.LastContribution.UserName}";
 
             Aspen.Log.Info(string.Format(UserText.Log_EffectHypeTrain_Format, train, progress, string.Join(", ", contributions)));

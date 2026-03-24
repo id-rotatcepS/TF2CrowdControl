@@ -70,7 +70,7 @@ namespace TF2CrowdControl.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} ({1} {2}).
+        ///   Looks up a localized string similar to {0} ({1}).
         /// </summary>
         public static string EffectHypeTrainContributor_Format {
             get {
@@ -88,7 +88,7 @@ namespace TF2CrowdControl.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} bits makes {1} towards {2}..
+        ///   Looks up a localized string similar to {0:P} towards the next level..
         /// </summary>
         public static string EffectHypeTrainProgress_Format {
             get {
