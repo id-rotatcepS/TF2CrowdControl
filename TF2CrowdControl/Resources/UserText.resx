@@ -294,4 +294,8 @@
     <value>TF2 Log reading issue is degrading some effects. Consider restarting.</value>
     <comment>TF2 Log not reading, but TF2 is connected, </comment>
   </data>
+  <data name="ChatLog" xml:space="preserve">
+    <value>💬 Chat Log</value>
+    <comment>expander title</comment>
+  </data>
 </root>

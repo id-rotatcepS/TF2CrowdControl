@@ -116,6 +116,7 @@ namespace TF2CrowdControl
             CCCommunicator = CrowdControlToTF2.Instance;
             InstallConfigsCommand = new InstallConfigsCommand(this);
             CommandLog = string.Empty;
+            ChatLog = string.Empty;
 
             StartTF2ConnectionAndEffectHandlers();
 
@@ -261,6 +262,8 @@ namespace TF2CrowdControl
 
         public ICommand InstallConfigsCommand { get; }
 
+        public string ChatLog { get; set; }
+
         public string CommandLog { get; set; }
 
         //TODO move all the below into a single new class that instantiates TF2Proxy (using TF2Config)
@@ -308,6 +311,13 @@ namespace TF2CrowdControl
                     ViewNotification(nameof(StatusClassName));
                     ViewNotification(nameof(StatusClassNameColor));
                     ViewNotification(nameof(StatusMapName));
+                };
+
+                ChatLog = ChatLog + "\n" + "------connecting------";
+                TF2Effects.Instance.TF2Proxy.OnTextChat += (chat) =>
+                {
+                    ChatLog = ChatLog + "\n" + chat.PlainText;
+                    ViewNotification(nameof(ChatLog));
                 };
             }
             catch (Exception ex)

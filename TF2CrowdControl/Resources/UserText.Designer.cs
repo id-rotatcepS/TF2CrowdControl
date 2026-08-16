@@ -61,6 +61,15 @@ namespace TF2CrowdControl.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 💬 Chat Log.
+        /// </summary>
+        public static string ChatLog {
+            get {
+                return ResourceManager.GetString("ChatLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} Special thanks to {2}.
         /// </summary>
         public static string EffectHypeTrain_Format {

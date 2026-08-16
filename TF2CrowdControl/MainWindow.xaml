@@ -125,6 +125,19 @@
 
                 </StackPanel>
             </Expander>
+
+            <Expander x:Name="ChatLog" Header="{x:Static resx:UserText.ChatLog}" IsExpanded="False" MaxHeight="350"
+                      Background="SlateGray" ToolTip="Monitor text chat here if your HUD is hiding it">
+                <ScrollViewer x:Name="chatlogScroller" VerticalScrollBarVisibility="Visible">
+                    <TextBox x:Name="chatlog" HorizontalAlignment="Left" MinHeight="70" TextWrapping="Wrap" VerticalContentAlignment="Stretch" MinWidth="400"
+                             Text="{Binding ChatLog, FallbackValue=*DEAD* Hello : world}" Foreground="White"
+                             BorderBrush="Transparent"
+                             Background="Transparent" BorderThickness="0"
+                             Padding="5 0 0 0"
+                             IsReadOnly="True" IsReadOnlyCaretVisible="True" IsInactiveSelectionHighlightEnabled="True" TextChanged="chatlog_TextChanged"/>
+                </ScrollViewer>
+            </Expander>
+            
             <Expander x:Name="Log" Header="{x:Static resx:UserText.Log}" IsExpanded="True" MaxHeight="350">
                 <ScrollViewer x:Name="logScroller" VerticalScrollBarVisibility="Visible">
                     <TextBox x:Name="log" HorizontalAlignment="Left" MinHeight="70" TextWrapping="Wrap" VerticalContentAlignment="Stretch" MinWidth="700"

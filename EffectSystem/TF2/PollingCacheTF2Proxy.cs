@@ -397,10 +397,26 @@ namespace EffectSystem.TF2
             log.OnMapNameChanged += MapNameChanged;
             log.OnPlayerStatus += PlayerStatus;
 
+            log.OnTextChat += TextChatSent;
+
             motionTracker = new MotionTracker(this);
 
             bindTracker = new BindTracker(this);
         }
+
+        private void TextChatSent(TextChat chat)
+        {
+            OnTextChat?.Invoke(new Chat(chat.PlainText)
+            //{ 
+            //    Chatter = chat.Chatter, 
+            //    Message = chat.Message, 
+            //    ChatterStatus = chat.State,
+            //    ChatterTarget = chat.Target
+            //}
+            );
+
+        }
+        public event TF2Proxy.TextChat? OnTextChat;
 
         private MotionTracker motionTracker;
         private BindTracker bindTracker;

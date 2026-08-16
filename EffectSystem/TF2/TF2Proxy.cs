@@ -125,6 +125,24 @@
         /// Fires when user dies in game
         /// </summary>
         public event UserDeath? OnUserDied;
-    }
 
+        /// <summary>
+        /// A text chat message happened
+        /// </summary>
+        /// <param name="chat"></param>
+        public delegate void TextChat(Chat chat);
+        public event TextChat? OnTextChat;
+    }
+    public class Chat
+    {
+        public Chat(string plainText)
+        {
+            PlainText = plainText;
+        }
+        public string PlainText { get; }
+        //public string? Chatter {  get; }
+        //public string? Message { get; }
+        //public string? ChatterStatus { get; }
+        //public string? ChatterTarget { get; }
+    }
 }

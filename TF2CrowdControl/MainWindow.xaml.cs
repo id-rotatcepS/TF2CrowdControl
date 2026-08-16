@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 
 namespace TF2CrowdControl
 {
@@ -19,6 +20,11 @@ namespace TF2CrowdControl
 
         private void log_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
         {
+            AutoScroll(logScroller);
+        }
+
+        private void AutoScroll(ScrollViewer logScroller)
+        {
             // don't auto-scroll if the user was accessing the log when the new text came in.
             double closeEnoughToEnd = 15;
             if ((logScroller.VerticalOffset + closeEnoughToEnd) < logScroller.ScrollableHeight)
@@ -27,6 +33,12 @@ namespace TF2CrowdControl
             // auto-scroll the log
             logScroller.ScrollToEnd();
         }
+
+        private void chatlog_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            AutoScroll(chatlogScroller);
+        }
+
     }
 
 }
