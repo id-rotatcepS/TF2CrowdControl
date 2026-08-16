@@ -70,6 +70,15 @@ namespace TF2CrowdControl.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check TF2&apos;s text chat here if you&apos;re hiding it from the stream.
+        /// </summary>
+        public static string ChatLog_ToolTip {
+            get {
+                return ResourceManager.GetString("ChatLog_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} Special thanks to {2}.
         /// </summary>
         public static string EffectHypeTrain_Format {

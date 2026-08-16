@@ -258,6 +258,19 @@ namespace CrowdControl
             }
         }
 
+        public async Task<bool> Respond(VersionResponse response)
+        {
+            try
+            {
+                return await SendCCResponse(response);
+            }
+            catch (Exception e)
+            {
+                Aspen.Log.ErrorException(e, UserText.Log_CCEffectResponseException);//TODO should have its own message
+                return false;
+            }
+        }
+
         public async Task<bool> Update(EffectUpdate update)
         {
             try
@@ -275,8 +288,9 @@ namespace CrowdControl
         //    update.state = GameState.Loading; // no response I guess
         //    //update.state = GameState.Menu;// can't really detect this.
         //    update.state = GameState.Cutscene; // map start movie - maybe map loading.
-        //    update.state = GameState.Ready;
+        //    update.state = GameState.InLevel; // formerly Ready;
         //    update.state = GameState.BadPlayerState; // if I can detect I'm dead?
+        // others (n/a?) TitleScreen, Credits, InputLocked, StartingArea, Dialogue
         public async Task<bool> Update(GameUpdate update)
         {
             try

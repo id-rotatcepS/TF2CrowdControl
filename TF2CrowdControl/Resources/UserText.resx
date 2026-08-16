@@ -298,4 +298,7 @@
     <value>💬 Chat Log</value>
     <comment>expander title</comment>
   </data>
+  <data name="ChatLog_ToolTip" xml:space="preserve">
+    <value>Check TF2's text chat here if you're hiding it from the stream</value>
+  </data>
 </root>
