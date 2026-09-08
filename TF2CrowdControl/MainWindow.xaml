@@ -129,16 +129,37 @@
             <Expander x:Name="ChatLog" IsExpanded="False" MaxHeight="350"
                       Background="SlateGray">
                 <Expander.Header>
+                     <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
                     <TextBlock Text="{x:Static resx:UserText.ChatLog}" ToolTip="{x:Static resx:UserText.ChatLog_ToolTip}" HorizontalAlignment="Stretch"/>
-                </Expander.Header>
-                <ScrollViewer x:Name="chatlogScroller" VerticalScrollBarVisibility="Visible">
-                    <TextBox x:Name="chatlog" HorizontalAlignment="Left" MinHeight="70" TextWrapping="Wrap" VerticalContentAlignment="Stretch" MinWidth="400"
-                             Text="{Binding ChatLog, FallbackValue=*DEAD* Hello : world}" Foreground="White"
-                             BorderBrush="Transparent"
-                             Background="Transparent" BorderThickness="0"
-                             Padding="5 0 0 0"
-                             IsReadOnly="True" IsReadOnlyCaretVisible="True" IsInactiveSelectionHighlightEnabled="True" TextChanged="chatlog_TextChanged"/>
-                </ScrollViewer>
+                        <TextBox Opacity="0.7"
+                                 Margin="10,0,0,0"
+                                 Name="ChatInput"
+                                 Text="{Binding ChatInputText, UpdateSourceTrigger=PropertyChanged}" MaxLength="127"
+                                 Height="25" VerticalAlignment="Top" Width="400"
+                                 TextWrapping="NoWrap"
+                                 AcceptsReturn="False"
+                                 MaxLines="1" >
+                            <TextBox.InputBindings>
+                                <KeyBinding 
+                                    Key="Enter" 
+                                    Command="{Binding SubmitChatCommand}" 
+                                    CommandParameter="{Binding ElementName=ChatInput, Path=Text}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <CheckBox IsChecked="{Binding IsTeamChat}"/>
+                        <Label Content="team only"/>
+                    </StackPanel>
+               </Expander.Header>
+                <Grid>
+                    <ScrollViewer x:Name="chatlogScroller" VerticalScrollBarVisibility="Visible">
+                        <TextBox x:Name="chatlog" HorizontalAlignment="Left" MinHeight="70" TextWrapping="Wrap" VerticalContentAlignment="Stretch" MinWidth="400"
+                                 Text="{Binding ChatLog, FallbackValue=*DEAD* Hello : world}" Foreground="White"
+                                 BorderBrush="Transparent"
+                                 Background="Transparent" BorderThickness="0"
+                                 Padding="5 0 0 0"
+                                 IsReadOnly="True" IsReadOnlyCaretVisible="True" IsInactiveSelectionHighlightEnabled="True" TextChanged="chatlog_TextChanged"/>
+                    </ScrollViewer>
+                </Grid>
             </Expander>
             
             <Expander x:Name="Log" Header="{x:Static resx:UserText.Log}" IsExpanded="True" MaxHeight="350">

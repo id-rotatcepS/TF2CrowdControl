@@ -908,6 +908,25 @@ namespace EffectSystem.TF2
             return RunCommand(command, tf2.SendCommandRaw);
         }
 
+        public void SendCommand(string command)
+        {
+            if (IsLogworthy(command))
+                Aspen.Log.Info($"Send> {command}");
+
+            _ = Task.Run(() =>
+            {
+                _ = tf2.SendCommand(
+                    new StringCommand(command),
+                    (result) => _ = result
+                );
+            }
+            ).ContinueWith(t =>
+            {
+                if (t.IsFaulted)
+                    Aspen.Log.ErrorException(t.Exception, "sending command " + command);
+            }, TaskContinuationOptions.OnlyOnFaulted);
+        }
+
         public void SetInfo(string variable, string value)
         {
             _ = RunCommand("setinfo " + variable + " " + value);

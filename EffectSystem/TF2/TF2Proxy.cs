@@ -46,6 +46,12 @@
         string RunCommand(string command);
 
         /// <summary>
+        /// Run the command and forget the task
+        /// </summary>
+        /// <param name="command"></param>
+        void SendCommand(string command);
+
+        /// <summary>
         /// RunCommand("setinfo {variable} {value}")
         /// </summary>
         /// <param name="variable"></param>
