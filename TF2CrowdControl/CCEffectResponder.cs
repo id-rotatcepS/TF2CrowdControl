@@ -91,6 +91,9 @@ namespace CrowdControl
 
         private async Task<bool> Status(string effectID, EffectStatus result)
         {
+            if (!_client.Connected) 
+                throw new CannotStatusEffectException($"Client not connected, cannot set {effectID} status.");
+
             try
             {
                 Aspen.Log.Trace($"{result} effect [{effectID}].");
