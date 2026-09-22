@@ -162,6 +162,7 @@ namespace CrowdControl
                 catch (Exception e)
                 {
                     Aspen.Log.ErrorException(e, UserText.Log_CCListenException);
+                    mBytes.Clear(); // likely disconnect so clear pending message
                     _error.Set();
                 }
                 finally
@@ -174,7 +175,9 @@ namespace CrowdControl
 
         private void InvokeRequest(List<byte> mBytes)
         {
-            string json = Encoding.UTF8.GetString(mBytes.ToArray());
+            string json;
+            try { json = Encoding.UTF8.GetString(mBytes.ToArray()); }
+            finally { mBytes.Clear(); }
 
             bool parsed = SimpleJSONRequest.TryParse(json, out SimpleJSONRequest? req);
             if (!parsed || req == null)
@@ -186,7 +189,6 @@ namespace CrowdControl
             //Log.Debug($"Got a request with ID {req.id}.");
             try { OnRequestReceived?.Invoke(req); }
             catch (Exception e) { Aspen.Log.ErrorException(e, UserText.Log_CCEffectOnRequestReceivedException); }
-            mBytes.Clear();
         }
 
         private async void KeepAlive()
