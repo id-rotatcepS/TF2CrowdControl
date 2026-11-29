@@ -4,6 +4,7 @@ using ConnectorLib.JSON;
 
 using EffectSystem;
 using EffectSystem.TF2;
+using System.Reflection;
 using TF2CrowdControl.Resources;
 
 namespace CrowdControl
@@ -105,6 +106,9 @@ namespace CrowdControl
                     case RequestType.EffectStop:
                         HandleEffectStop(effectRequest);
                         return;
+                    case RequestType.Version:
+                        HandleVersionRequest(effectRequest);
+                        return;
                     default:
                         // there are no other known types that make an EffectRequest
                         Aspen.Log.Warning(string.Format(UserText.Log_EffectRequestTypeUnknown_Format, effectRequest.type));
@@ -190,16 +194,30 @@ namespace CrowdControl
         private static CCEffectDispatchRequest CreateCCHypeTrainEffectDispatchRequest(EffectRequest request, HypeTrainSourceDetails hype)
         {
             //hype.Type == req.EffectID;
-            string train = string.Format(UserText.EffectHypeTrainLevel_Format, hype.Level);
-            string progress = string.Format(UserText.EffectHypeTrainProgress_Format, hype.Total, hype.Progress, hype.Goal);
+            string train = string.Format(UserText.EffectHypeTrainLevel_Format, hype.Level, hype.Total);
+            double percentage = (double)hype.Progress / (double)hype.Total;
+            string progress = string.Format(UserText.EffectHypeTrainProgress_Format, percentage, hype.Progress, hype.Goal);
             IEnumerable<string> contributions =
                 hype.TopContributions.Select(
-                    contrib => string.Format(UserText.EffectHypeTrainContributor_Format, contrib.UserName, contrib.Total, contrib.Type));
+                    contrib => string.Format(UserText.EffectHypeTrainContributor_Format, contrib.UserName, contrib.Type, contrib.Total));
             //$"{hype.LastContribution.Total} {hype.LastContribution.Type} from {hype.LastContribution.UserName}";
 
             Aspen.Log.Info(string.Format(UserText.Log_EffectHypeTrain_Format, train, progress, string.Join(", ", contributions)));
             return new CCHypeTrainEffectDispatchRequest(request, train, progress, contributions);
         }
+
+        private void HandleVersionRequest(EffectRequest effectRequest)
+        {
+            string tf2CrowdControlAssemblyVersion 
+                = Assembly.GetExecutingAssembly().GetName().Version?.ToString() 
+                ?? "0.0.0.0";
+
+            Aspen.Log.Info($"Reporting version {tf2CrowdControlAssemblyVersion} to Crowd Control.");
+
+            _client.Respond(new VersionResponse(new VersionNumber(tf2CrowdControlAssemblyVersion)))
+                .Forget();
+        }
+
 
         /// <summary>
         /// Summarizes the effects and what's currently going on with them.

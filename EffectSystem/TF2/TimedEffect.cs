@@ -742,6 +742,8 @@
             // voice chat enabled.
             && "1" == TF2Effects.Instance.GetValue("voice_modenable");
 
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("voice_modenable");
+
         public override void StartEffect()
         {
             _ = TF2Effects.Instance.RunRequiredCommand("+voicerecord");
@@ -768,6 +770,8 @@
             && "1" == TF2Effects.Instance.GetValue("r_drawviewmodel")
             // not VR mode.
             && "1" != TF2Effects.Instance.GetValue("cl_first_person_uses_world_model");
+
+        public override bool IsListableGameMode => "1" == TF2Effects.Instance.GetValue("r_drawviewmodel");
 
         public override void StartEffect()
         {

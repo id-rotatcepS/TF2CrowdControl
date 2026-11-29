@@ -116,6 +116,8 @@ namespace TF2CrowdControl
             CCCommunicator = CrowdControlToTF2.Instance;
             InstallConfigsCommand = new InstallConfigsCommand(this);
             CommandLog = string.Empty;
+            ChatLog = string.Empty;
+            SubmitChatCommand = new SubmitChatCommand(this);
 
             StartTF2ConnectionAndEffectHandlers();
 
@@ -261,6 +263,13 @@ namespace TF2CrowdControl
 
         public ICommand InstallConfigsCommand { get; }
 
+        public string ChatLog { get; set; }
+
+        public string ChatInputText { get; set; }
+        public bool IsTeamChat { get; set; }
+
+        public ICommand SubmitChatCommand { get; }
+
         public string CommandLog { get; set; }
 
         //TODO move all the below into a single new class that instantiates TF2Proxy (using TF2Config)
@@ -309,6 +318,13 @@ namespace TF2CrowdControl
                     ViewNotification(nameof(StatusClassNameColor));
                     ViewNotification(nameof(StatusMapName));
                 };
+
+                ChatLog = ChatLog + "\n" + "------connecting------";
+                TF2Effects.Instance.TF2Proxy.OnTextChat += (chat) =>
+                {
+                    ChatLog = ChatLog + "\n" + chat.PlainText;
+                    ViewNotification(nameof(ChatLog));
+                };
             }
             catch (Exception ex)
             {
@@ -332,6 +348,40 @@ namespace TF2CrowdControl
             this.CCCommunicator.ShutDown();
 
             TF2Effects.Instance.TF2Proxy?.ShutDown();
+        }
+    }
+
+    internal class SubmitChatCommand : VMCommand
+    {
+        private const int MaxChatLength = 127;
+
+        public SubmitChatCommand(TF2CrowdControlViewModel vm) : base(vm)
+        {
+        }
+
+        public override bool CanExecute(object? arg)
+        {
+            TF2Proxy? tF2Proxy = TF2Effects.Instance.TF2Proxy;
+            return tF2Proxy != null && tF2Proxy.IsOpen;
+        }
+
+        public override void Execute(object? arg)
+        {
+            TF2Proxy? tF2Proxy = TF2Effects.Instance.TF2Proxy;
+            if (tF2Proxy == null || !tF2Proxy.IsOpen)
+                return;
+
+            // message was technically passed here as arg, but we need to clear the field anyway.
+            string message = vm.ChatInputText;
+            if (message.Length > MaxChatLength)
+                message = message.Substring(startIndex: 0, length: MaxChatLength);
+            if (vm.IsTeamChat)
+                tF2Proxy.SendCommand("say_team " + message);
+            else
+                tF2Proxy.SendCommand("say " + message);
+
+            vm.ChatInputText = string.Empty;
+            vm.ViewNotification(nameof(vm.ChatInputText));
         }
     }
 }

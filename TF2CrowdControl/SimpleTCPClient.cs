@@ -162,6 +162,7 @@ namespace CrowdControl
                 catch (Exception e)
                 {
                     Aspen.Log.ErrorException(e, UserText.Log_CCListenException);
+                    mBytes.Clear(); // likely disconnect so clear pending message
                     _error.Set();
                 }
                 finally
@@ -174,7 +175,9 @@ namespace CrowdControl
 
         private void InvokeRequest(List<byte> mBytes)
         {
-            string json = Encoding.UTF8.GetString(mBytes.ToArray());
+            string json;
+            try { json = Encoding.UTF8.GetString(mBytes.ToArray()); }
+            finally { mBytes.Clear(); }
 
             bool parsed = SimpleJSONRequest.TryParse(json, out SimpleJSONRequest? req);
             if (!parsed || req == null)
@@ -186,7 +189,6 @@ namespace CrowdControl
             //Log.Debug($"Got a request with ID {req.id}.");
             try { OnRequestReceived?.Invoke(req); }
             catch (Exception e) { Aspen.Log.ErrorException(e, UserText.Log_CCEffectOnRequestReceivedException); }
-            mBytes.Clear();
         }
 
         private async void KeepAlive()
@@ -258,6 +260,19 @@ namespace CrowdControl
             }
         }
 
+        public async Task<bool> Respond(VersionResponse response)
+        {
+            try
+            {
+                return await SendCCResponse(response);
+            }
+            catch (Exception e)
+            {
+                Aspen.Log.ErrorException(e, UserText.Log_CCEffectResponseException);//TODO should have its own message
+                return false;
+            }
+        }
+
         public async Task<bool> Update(EffectUpdate update)
         {
             try
@@ -275,8 +290,9 @@ namespace CrowdControl
         //    update.state = GameState.Loading; // no response I guess
         //    //update.state = GameState.Menu;// can't really detect this.
         //    update.state = GameState.Cutscene; // map start movie - maybe map loading.
-        //    update.state = GameState.Ready;
+        //    update.state = GameState.InLevel; // formerly Ready;
         //    update.state = GameState.BadPlayerState; // if I can detect I'm dead?
+        // others (n/a?) TitleScreen, Credits, InputLocked, StartingArea, Dialogue
         public async Task<bool> Update(GameUpdate update)
         {
             try

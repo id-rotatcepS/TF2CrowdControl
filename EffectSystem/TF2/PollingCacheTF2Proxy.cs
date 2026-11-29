@@ -397,10 +397,26 @@ namespace EffectSystem.TF2
             log.OnMapNameChanged += MapNameChanged;
             log.OnPlayerStatus += PlayerStatus;
 
+            log.OnTextChat += TextChatSent;
+
             motionTracker = new MotionTracker(this);
 
             bindTracker = new BindTracker(this);
         }
+
+        private void TextChatSent(TextChat chat)
+        {
+            OnTextChat?.Invoke(new Chat(chat.PlainText)
+            //{ 
+            //    Chatter = chat.Chatter, 
+            //    Message = chat.Message, 
+            //    ChatterStatus = chat.State,
+            //    ChatterTarget = chat.Target
+            //}
+            );
+
+        }
+        public event TF2Proxy.TextChat? OnTextChat;
 
         private MotionTracker motionTracker;
         private BindTracker bindTracker;
@@ -890,6 +906,25 @@ namespace EffectSystem.TF2
         internal string RunCommandRaw(string command)
         {
             return RunCommand(command, tf2.SendCommandRaw);
+        }
+
+        public void SendCommand(string command)
+        {
+            if (IsLogworthy(command))
+                Aspen.Log.Info($"Send> {command}");
+
+            _ = Task.Run(() =>
+            {
+                _ = tf2.SendCommand(
+                    new StringCommand(command),
+                    (result) => _ = result
+                );
+            }
+            ).ContinueWith(t =>
+            {
+                if (t.IsFaulted)
+                    Aspen.Log.ErrorException(t.Exception, "sending command " + command);
+            }, TaskContinuationOptions.OnlyOnFaulted);
         }
 
         public void SetInfo(string variable, string value)

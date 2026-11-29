@@ -37,15 +37,14 @@ namespace CrowdControl
                 else
                     Aspen.Log.Trace($"{result} effect [{request.code}] {timeRemaining.Value.TotalSeconds}s. {message}");
 
-                return await _client.Respond(new EffectResponse()
-                {
-                    id = request.ID,
-                    status = result,
-                    timeRemaining = ((long?)timeRemaining?.TotalMilliseconds) ?? 0L,
-                    message = message,
-                    type = ResponseType.EffectRequest,
-                    //metadata = GetMetadata()
-                });
+                return await _client.Respond(new EffectResponse(
+                    id: request.ID,
+                    status: result,
+                    timeRemaining: ((long?)timeRemaining?.TotalMilliseconds) ?? 0L,
+                    message: message
+                    //type: ResponseType.EffectRequest
+                    ////metadata = GetMetadata()
+                    ));
             }
             catch (Exception e)
             {
@@ -92,17 +91,19 @@ namespace CrowdControl
 
         private async Task<bool> Status(string effectID, EffectStatus result)
         {
+            if (!_client.Connected) 
+                throw new CannotStatusEffectException($"Client not connected, cannot set {effectID} status.");
+
             try
             {
                 Aspen.Log.Trace($"{result} effect [{effectID}].");
-                return await _client.Update(new EffectUpdate()
-                {
-                    status = result,
-                    type = ResponseType.EffectStatus,
-                    // list of specific effects, vs. a list of group or category names to update.
-                    idType = EffectUpdate.IdentifierType.Effect,
-                    ids = [effectID],
-                });
+                return await _client.Update(new EffectUpdate(
+                    id: effectID,
+                    status: result
+                    //type = ResponseType.EffectStatus;
+                    //// list of specific effects, vs. a list of group or category names to update.
+                    //idType = IdentifierType.Effect;
+                    ));
             }
             catch (Exception e)
             {

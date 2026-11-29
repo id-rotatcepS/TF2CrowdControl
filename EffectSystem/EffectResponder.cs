@@ -18,7 +18,9 @@
         void DurationResumed(EffectDispatchRequest request, TimeSpan remainingTime);
         void DurationFinished(EffectDispatchRequest request);
 
+        /// <exception cref="CannotStatusEffectException">if effect status is not settable at this time</exception>
         void SetListed(string effectID, bool listed);
+        /// <exception cref="CannotStatusEffectException">if effect status is not settable at this time</exception>
         void SetSelectable(string effectID, bool selectable);
     }
 
